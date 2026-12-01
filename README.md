@@ -1,8 +1,58 @@
-<h1>U-Train Interface</h1>
+# 🏋️ U-Train — App Android de treinos
 
-Project Status:  in progress 
+Aplicativo Android para **alunos e personal trainers** montarem e executarem planilhas de treino. A versão 2 adiciona **autenticação com Firebase**, cadastro de alunos no **Firestore**, persistência local com **Room** e um catálogo de exercícios buscado na **API pública Wger** via **Retrofit**.
 
-Documentation: https://docs.google.com/document/d/1ydXdu1GTUevtnLdOYo8bkMAjRQyXn6GpZxvUo5MoHhw/edit?usp=sharing
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase%20Auth%20%2B%20Firestore-FFCA28?logo=firebase&logoColor=black)
+![Room](https://img.shields.io/badge/Room-SQLite-4285F4)
+![Retrofit](https://img.shields.io/badge/Retrofit-API%20Wger-48B983)
+
+📄 [Documentação do projeto (Google Docs)](https://docs.google.com/document/d/1ydXdu1GTUevtnLdOYo8bkMAjRQyXn6GpZxvUo5MoHhw/edit?usp=sharing) · Versão 1: [pasta no portfólio acadêmico](https://github.com/Mateus-Oliveira-Monteiro/Federal-Institute/tree/main/06-desenvolvimento-mobile/u-train-v1)
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    subgraph App["App Android (Java)"]
+        UI["Activities<br/>Login · Home · Planilhas · Execução<br/>Alunos · Favoritos · Músculos"]
+        RA["RecyclerView Adapters"]
+        R["Room<br/>AppDatabase · PlanilhaDao · ExercicioDao"]
+        RF["Retrofit<br/>WgerApiService"]
+        FB["Firebase SDK"]
+    end
+    UI --> RA
+    UI <--> R
+    UI --> RF -- "GET /exercise · /exerciseinfo/{id} · /muscle" --> W[("API Wger")]
+    UI --> FB --> A[("Firebase Auth")]
+    FB --> F[("Cloud Firestore<br/>alunos")]
+```
+
+## Navegação
+
+```mermaid
+flowchart LR
+    L[Login] --> H[Home]
+    L --> RG[Cadastro]
+    H --> P[Planilhas] --> E[Execução do treino]
+    P --> AE[Adicionar exercício]
+    H --> MG[Grupos musculares] --> EL[Exercícios da API Wger]
+    H --> AL[Alunos] --> FA[Formulário do aluno]
+    H --> FV[Favoritos]
+    EL -. compartilhar .-> S((ShareUtils))
+```
+
+## Como executar
+
+1. Abra o projeto no **Android Studio** e aguarde a sincronização do Gradle.
+2. O `app/google-services.json` aponta para o projeto Firebase da equipe. Para usar o seu, substitua o arquivo pelo do seu projeto.
+3. Execute em um emulador ou dispositivo (`Run ▶`).
+
+## Equipe
+
+[Mateus Monteiro](https://github.com/Mateus-Oliveira-Monteiro) · Arielce Júnior · [Endrio Emanuel](https://github.com/Dryzin) · [Leonardo Brandão](https://github.com/LeonardoBrandao01)
+
+---
 
 ## 📦 Retrofit no Projeto
 
