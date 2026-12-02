@@ -45,7 +45,7 @@ flowchart LR
 ## How to run
 
 1. Open the project in **Android Studio** and wait for the Gradle sync.
-2. `app/google-services.json` points to the team's Firebase project. To use your own, replace it with your project's file.
+2. Create your own Firebase project (Authentication + Firestore) and replace `app/google-services.json` with its configuration file.
 3. Run it on an emulator or device (`Run ▶`).
 
 ## Team
