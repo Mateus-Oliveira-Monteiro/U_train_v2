@@ -1,21 +1,21 @@
-# 🏋️ U-Train — App Android de treinos
+# 🏋️ U-Train — Android workout app
 
-Aplicativo Android para **alunos e personal trainers** montarem e executarem planilhas de treino. A versão 2 adiciona **autenticação com Firebase**, cadastro de alunos no **Firestore**, persistência local com **Room** e um catálogo de exercícios buscado na **API pública Wger** via **Retrofit**.
+An Android app for **students and personal trainers** to build and follow workout plans. Version 2 adds **Firebase authentication**, student records in **Firestore**, local persistence with **Room** and an exercise catalog fetched from the public **Wger API** via **Retrofit**.
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase%20Auth%20%2B%20Firestore-FFCA28?logo=firebase&logoColor=black)
 ![Room](https://img.shields.io/badge/Room-SQLite-4285F4)
-![Retrofit](https://img.shields.io/badge/Retrofit-API%20Wger-48B983)
+![Retrofit](https://img.shields.io/badge/Retrofit-Wger%20API-48B983)
 
-📄 [Documentação do projeto (Google Docs)](https://docs.google.com/document/d/1ydXdu1GTUevtnLdOYo8bkMAjRQyXn6GpZxvUo5MoHhw/edit?usp=sharing) · Versão 1: [pasta no portfólio acadêmico](https://github.com/Mateus-Oliveira-Monteiro/Federal-Institute/tree/main/06-desenvolvimento-mobile/u-train-v1)
+📄 [Project documentation (Google Docs, in Portuguese)](https://docs.google.com/document/d/1ydXdu1GTUevtnLdOYo8bkMAjRQyXn6GpZxvUo5MoHhw/edit?usp=sharing) · Version 1: [folder in the academic portfolio](https://github.com/Mateus-Oliveira-Monteiro/Federal-Institute/tree/main/06-desenvolvimento-mobile/u-train-v1)
 
-## Arquitetura
+## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph App["App Android (Java)"]
-        UI["Activities<br/>Login · Home · Planilhas · Execução<br/>Alunos · Favoritos · Músculos"]
+    subgraph App["Android app (Java)"]
+        UI["Activities<br/>Login · Home · Workout plans · Execution<br/>Students · Favorites · Muscles"]
         RA["RecyclerView Adapters"]
         R["Room<br/>AppDatabase · PlanilhaDao · ExercicioDao"]
         RF["Retrofit<br/>WgerApiService"]
@@ -23,81 +23,81 @@ flowchart LR
     end
     UI --> RA
     UI <--> R
-    UI --> RF -- "GET /exercise · /exerciseinfo/{id} · /muscle" --> W[("API Wger")]
+    UI --> RF -- "GET /exercise · /exerciseinfo/{id} · /muscle" --> W[("Wger API")]
     UI --> FB --> A[("Firebase Auth")]
-    FB --> F[("Cloud Firestore<br/>alunos")]
+    FB --> F[("Cloud Firestore<br/>students")]
 ```
 
-## Navegação
+## Navigation
 
 ```mermaid
 flowchart LR
     L[Login] --> H[Home]
-    L --> RG[Cadastro]
-    H --> P[Planilhas] --> E[Execução do treino]
-    P --> AE[Adicionar exercício]
-    H --> MG[Grupos musculares] --> EL[Exercícios da API Wger]
-    H --> AL[Alunos] --> FA[Formulário do aluno]
-    H --> FV[Favoritos]
-    EL -. compartilhar .-> S((ShareUtils))
+    L --> RG[Sign up]
+    H --> P[Workout plans] --> E[Workout execution]
+    P --> AE[Add exercise]
+    H --> MG[Muscle groups] --> EL[Exercises from the Wger API]
+    H --> AL[Students] --> FA[Student form]
+    H --> FV[Favorites]
+    EL -. share .-> S((ShareUtils))
 ```
 
-## Como executar
+## How to run
 
-1. Abra o projeto no **Android Studio** e aguarde a sincronização do Gradle.
-2. O `app/google-services.json` aponta para o projeto Firebase da equipe. Para usar o seu, substitua o arquivo pelo do seu projeto.
-3. Execute em um emulador ou dispositivo (`Run ▶`).
+1. Open the project in **Android Studio** and wait for the Gradle sync.
+2. `app/google-services.json` points to the team's Firebase project. To use your own, replace it with your project's file.
+3. Run it on an emulator or device (`Run ▶`).
 
-## Equipe
+## Team
 
 [Mateus Monteiro](https://github.com/Mateus-Oliveira-Monteiro) · Arielce Júnior · [Endrio Emanuel](https://github.com/Dryzin) · [Leonardo Brandão](https://github.com/LeonardoBrandao01)
 
 ---
 
-## 📦 Retrofit no Projeto
+## 📦 Retrofit in the project
 
-**Retrofit** é uma biblioteca HTTP client type-safe para Android, utilizada aqui para facilitar o consumo da API REST da Wger.
+**Retrofit** is a type-safe HTTP client library for Android, used here to make consuming the Wger REST API easier.
 
 ### Retrofit:
 
-- Define endpoints como interfaces Java (`@GET`, `@Query`, `@Path`)
-- Assíncrono por padrão (sem bloquear a UI)
-- Conversão automática de JSON para objetos Java (via GSON)
-- Suporte a interceptadores e tratamento de erros
+- Defines endpoints as Java interfaces (`@GET`, `@Query`, `@Path`)
+- Asynchronous by default (doesn't block the UI)
+- Automatic JSON-to-Java conversion (via GSON)
+- Support for interceptors and error handling
 
-### 📄 Dependências no `build.gradle` (Módulo App):
+### 📄 Dependencies in `build.gradle` (app module):
 
 ```gradle
 implementation 'com.squareup.retrofit2:retrofit:2.9.0'
 implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
 ```
 
-## 🌐 Endpoints da API Wger Utilizados
+## 🌐 Wger API endpoints used
 
-| Endpoint                  | Descrição                                                 |
+| Endpoint                  | Description                                               |
 | ------------------------- | --------------------------------------------------------- |
-| `GET /exercise/`          | Lista paginada de exercícios                              |
-| `GET /exerciseinfo/{id}/` | Detalhes completos do exercício com traduções             |
-| `GET /muscle/`            | Lista de grupos musculares para mapeamento                |
+| `GET /exercise/`          | Paginated list of exercises                               |
+| `GET /exerciseinfo/{id}/` | Full exercise details with translations                   |
+| `GET /muscle/`            | List of muscle groups for mapping                         |
 
 ---
 
-## Estrutura de Integração
+## Integration structure
 
 ### Interface: `WgerApiService.java`
 
-Define métodos de requisição HTTP (ex: `getExercises()`, `getExerciseById()`).
+Defines the HTTP request methods (e.g. `getExercises()`, `getExerciseById()`).
 
-### Cliente Retrofit: `RetrofitClient.java`
+### Retrofit client: `RetrofitClient.java`
 
-Cria uma instância singleton configurada com:
+Creates a singleton instance configured with:
 
-* URL base da API: `https://wger.de/api/v2/`
-* Conversor GSON
+* The API base URL: `https://wger.de/api/v2/`
+* The GSON converter
 
-### Modelos de Dados (`model/`)
+### Data models (`model/`)
 
-Contêm classes que representam a estrutura JSON:
+Classes that mirror the JSON structure:
 
 * `Exercise.java`, `ExerciseResponse.java`
 * `ExerciseInfo.java`, `Translation.java`
@@ -107,29 +107,29 @@ Contêm classes que representam a estrutura JSON:
 
 #### `MuscleGroupSelectionActivity.java`
 
-* Exibe botões de grupos musculares.
-* Envia o ID via `Intent` para a próxima Activity.
+* Shows the muscle group buttons.
+* Sends the ID via `Intent` to the next Activity.
 
 #### `ExerciseListActivity.java`
 
-* Recebe o ID do músculo selecionado.
-* Chama `getExercises()` e filtra localmente pelos músculos (`muscles`, `muscles_secondary`).
-* Para cada exercício filtrado, chama `getExerciseById(id)` para obter o nome/descrição traduzidos.
-* Popula a lista com objetos `Exercicio` em um `RecyclerView`.
+* Receives the selected muscle's ID.
+* Calls `getExercises()` and filters locally by muscle (`muscles`, `muscles_secondary`).
+* For each filtered exercise, calls `getExerciseById(id)` to get the translated name/description.
+* Fills a `RecyclerView` with `Exercicio` objects.
 
 ---
 
-## 🔁 Reutilização de Componentes Existentes
+## 🔁 Reusing existing components
 
 ### `planilhas/Exercicio.java`
 
-* Recebe dados da API mapeados para o modelo existente (ID, nome, descrição).
+* Receives API data mapped to the existing model (ID, name, description).
 
 ### `planilhas/ExercicioAdapter.java`
 
-* Usado para exibir a lista no `RecyclerView`.
-* Nenhuma modificação estrutural foi necessária, apenas os dados alimentados foram adaptados.
+* Used to display the list in the `RecyclerView`.
+* No structural changes were needed; only the data fed into it was adapted.
 
-## 🔗 Referência
+## 🔗 Reference
 
 * [Wger API Documentation](https://wger.de/api/v2/)
